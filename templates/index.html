@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Intelligent IPv4 Network Planning, Visualization & Simulation System — Design, analyze, simulate, and learn computer networking.">
+    <title>NetVision — IPv4 Network Planning & Simulation</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- D3.js -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <!-- html2pdf for export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Mobile Menu Button -->
+<button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleSidebar()">☰</button>
+
+<!-- ============================================================
+     SIDEBAR
+     ============================================================ -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <div class="brand-icon">🌐</div>
+        <div class="brand-text">
+            <h1>NetVision</h1>
+            <span>IPv4 Network Studio</span>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <div class="nav-section-title">Core Tools</div>
+        <button class="nav-item active" data-section="dashboard" onclick="navigateTo('dashboard')">
+            <span class="nav-icon">📊</span> Dashboard
+        </button>
+        <button class="nav-item" data-section="subnet-calc" onclick="navigateTo('subnet-calc')">
+            <span class="nav-icon">🔢</span> Subnet Calculator
+        </button>
+        <button class="nav-item" data-section="vlsm" onclick="navigateTo('vlsm')">
+            <span class="nav-icon">🔀</span> VLSM Calculator
+        </button>
+        <button class="nav-item" data-section="simulator" onclick="navigateTo('simulator')">
+            <span class="nav-icon">📡</span> Network Simulator
+        </button>
+
+        <div class="nav-section-title">Planning</div>
+        <button class="nav-item" data-section="planner" onclick="navigateTo('planner')">
+            <span class="nav-icon">🧠</span> Network Planner
+        </button>
+        <button class="nav-item" data-section="designer" onclick="navigateTo('designer')">
+            <span class="nav-icon">🏗️</span> Guided Designer
+        </button>
+        <button class="nav-item" data-section="scenarios" onclick="navigateTo('scenarios')">
+            <span class="nav-icon">🌍</span> Real Scenarios
+        </button>
+
+        <div class="nav-section-title">Visualization</div>
+        <button class="nav-item" data-section="subnet-graph" onclick="navigateTo('subnet-graph')">
+            <span class="nav-icon">🌳</span> Subnet Tree
+        </button>
+        <button class="nav-item" data-section="topology" onclick="navigateTo('topology')">
+            <span class="nav-icon">🖧</span> Topology View
+        </button>
+        <button class="nav-item" data-section="packet-anim" onclick="navigateTo('packet-anim')">
+            <span class="nav-icon">📦</span> Packet Animation
+        </button>
+
+        <div class="nav-section-title">Learning</div>
+        <button class="nav-item" data-section="learning" onclick="navigateTo('learning')">
+            <span class="nav-icon">📚</span> Learning Center
+        </button>
+        <button class="nav-item" data-section="quiz" onclick="navigateTo('quiz')">
+            <span class="nav-icon">🎯</span> Practice Quiz
+        </button>
+    </nav>
+</aside>
+
+<!-- ============================================================
+     MAIN CONTENT
+     ============================================================ -->
+<main class="main-content">
+
+    <!-- ======================== DASHBOARD ======================== -->
+    <div class="section active" id="section-dashboard">
+        <div class="page-header">
+            <h2>Dashboard</h2>
+            <p>Welcome to NetVision — your intelligent network planning companion.</p>
+        </div>
+
+        <div class="grid-4" id="dashboardStats">
+            <div class="stat-card" onclick="navigateTo('subnet-calc')" style="cursor:pointer">
+                <div class="stat-icon">🔢</div>
+                <div class="stat-value" id="statCalcCount">0</div>
+                <div class="stat-label">Calculations</div>
+            </div>
+            <div class="stat-card" onclick="navigateTo('quiz')" style="cursor:pointer">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-value" id="statQuizScore">0%</div>
+                <div class="stat-label">Quiz Score</div>
+            </div>
+            <div class="stat-card" onclick="navigateTo('planner')" style="cursor:pointer">
+                <div class="stat-icon">🧠</div>
+                <div class="stat-value" id="statPlansCount">0</div>
+                <div class="stat-label">Plans Created</div>
+            </div>
+            <div class="stat-card" onclick="navigateTo('simulator')" style="cursor:pointer">
+                <div class="stat-icon">📡</div>
+                <div class="stat-value" id="statSimCount">0</div>
+                <div class="stat-label">Simulations</div>
+            </div>
+        </div>
+
+        <div class="grid-3 mt-3">
+            <div class="card" onclick="navigateTo('subnet-calc')" style="cursor:pointer">
+                <div class="card-title"><span class="icon">⚡</span> Quick Calculate</div>
+                <p class="text-sm text-muted">Enter an IP address and CIDR to get instant subnet details with binary visualization.</p>
+            </div>
+            <div class="card" onclick="navigateTo('designer')" style="cursor:pointer">
+                <div class="card-title"><span class="icon">🏗️</span> Design a Network</div>
+                <p class="text-sm text-muted">Use the step-by-step wizard to plan your network infrastructure.</p>
+            </div>
+            <div class="card" onclick="navigateTo('learning')" style="cursor:pointer">
+                <div class="card-title"><span class="icon">📚</span> Start Learning</div>
+                <p class="text-sm text-muted">New to networking? Learn IP addressing, subnetting, and CIDR from scratch.</p>
+            </div>
+        </div>
+
+        <!-- Recent History -->
+        <div class="card mt-3">
+            <div class="card-title"><span class="icon">🕒</span> Recent Activity</div>
+            <div id="dashboardHistory">
+                <div class="empty-state">
+                    <div class="empty-icon">📋</div>
+                    <p>No activity yet. Start by calculating a subnet!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== SUBNET CALCULATOR ======================== -->
+    <div class="section" id="section-subnet-calc">
+        <div class="page-header">
+            <h2>Subnet Calculator</h2>
+            <p>Calculate subnet details with full binary visualization and step-by-step explanation.</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-title"><span class="icon">🔢</span> Input</div>
+
+                <div class="form-group">
+                    <label class="form-label">IP Address</label>
+                    <input type="text" class="form-input" id="subnetIP" placeholder="e.g. 192.168.1.10" autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Subnet (CIDR)</label>
+                    <input type="text" class="form-input" id="subnetCIDR" placeholder="e.g. 24" autocomplete="off">
+                </div>
+
+                <div class="cidr-slider-container">
+                    <div class="cidr-slider-header">
+                        <span class="cidr-slider-label">CIDR Notation</span>
+                        <span class="cidr-slider-value" id="cidrSliderValue">/24</span>
+                    </div>
+                    <input type="range" min="0" max="32" value="24" id="cidrSlider">
+                </div>
+
+                <button class="btn btn-primary btn-block mt-2" id="subnetCalcBtn" onclick="runSubnetCalc()">
+                    ⚡ Analyze Network
+                </button>
+            </div>
+
+            <div id="subnetResult">
+                <div class="card">
+                    <div class="empty-state">
+                        <div class="empty-icon">🔍</div>
+                        <p>Enter an IP address and CIDR to see detailed subnet analysis.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Binary & Explanation (hidden until result) -->
+        <div id="subnetBinarySection" class="hidden mt-2">
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-title"><span class="icon">💡</span> Binary Visualization</div>
+                    <div id="binaryDisplay" class="binary-display"></div>
+                    <div class="binary-legend">
+                        <span><span class="legend-dot" style="background:var(--accent-green)"></span> Network Bits</span>
+                        <span><span class="legend-dot" style="background:var(--accent-pink)"></span> Host Bits</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title"><span class="icon">📖</span> How It Works</div>
+                    <div id="explanationSteps" class="explanation-steps"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== VLSM CALCULATOR ======================== -->
+    <div class="section" id="section-vlsm">
+        <div class="page-header">
+            <h2>VLSM Calculator</h2>
+            <p>Variable Length Subnet Masking — allocate subnets based on host requirements.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">🔀</span> VLSM Configuration</div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label class="form-label">Base Network IP</label>
+                    <input type="text" class="form-input" id="vlsmIP" placeholder="e.g. 192.168.1.0" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Base CIDR</label>
+                    <input type="text" class="form-input" id="vlsmCIDR" placeholder="e.g. 24" autocomplete="off">
+                </div>
+            </div>
+
+            <div class="form-label mt-2">Host Requirements</div>
+            <div id="vlsmHostRows"></div>
+            <div class="flex gap-2 mt-1">
+                <button class="btn btn-ghost btn-sm" onclick="addVLSMHostRow()">+ Add Subnet</button>
+            </div>
+
+            <button class="btn btn-primary btn-block mt-2" onclick="runVLSM()">
+                🔀 Calculate VLSM
+            </button>
+        </div>
+
+        <div id="vlsmResult" class="mt-2"></div>
+    </div>
+
+    <!-- ======================== NETWORK SIMULATOR ======================== -->
+    <div class="section" id="section-simulator">
+        <div class="page-header">
+            <h2>Network Simulator</h2>
+            <p>Simulate network conditions and analyze potential issues.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">📡</span> Simulation Input</div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label class="form-label">IP Address</label>
+                    <input type="text" class="form-input" id="simIP" placeholder="e.g. 10.0.0.1" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Subnet (CIDR)</label>
+                    <input type="text" class="form-input" id="simCIDR" placeholder="e.g. 24" autocomplete="off">
+                </div>
+            </div>
+            <button class="btn btn-info btn-block" onclick="runSimulation()">
+                📡 Run Simulation
+            </button>
+        </div>
+
+        <div id="simResult" class="mt-2"></div>
+    </div>
+
+    <!-- ======================== NETWORK PLANNER ======================== -->
+    <div class="section" id="section-planner">
+        <div class="page-header">
+            <h2>Network Planner & Optimizer</h2>
+            <p>Get intelligent subnet recommendations with efficiency analysis.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">🧠</span> Planning Parameters</div>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label class="form-label">Number of Hosts Needed</label>
+                    <input type="number" class="form-input" id="plannerHosts" placeholder="e.g. 50" min="1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Expected Growth</label>
+                    <select class="form-select" id="plannerGrowth">
+                        <option value="none">No Growth</option>
+                        <option value="moderate" selected>Moderate (50%)</option>
+                        <option value="high">High (100%)</option>
+                        <option value="aggressive">Aggressive (200%)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Security Level</label>
+                    <select class="form-select" id="plannerSecurity">
+                        <option value="basic">Basic</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                        <option value="maximum">Maximum</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="runPlanner()">
+                🧠 Generate Plan
+            </button>
+        </div>
+
+        <div id="plannerResult" class="mt-2"></div>
+    </div>
+
+    <!-- ======================== GUIDED DESIGNER ======================== -->
+    <div class="section" id="section-designer">
+        <div class="page-header">
+            <h2>Guided Network Designer</h2>
+            <p>Step-by-step wizard to design your network infrastructure.</p>
+        </div>
+
+        <!-- Wizard Steps Indicator -->
+        <div class="wizard-steps" id="wizardSteps">
+            <div class="wizard-step active" data-step="1">
+                <div class="wizard-step-number">1</div>
+                <span class="wizard-step-label">Type</span>
+            </div>
+            <div class="wizard-connector"></div>
+            <div class="wizard-step" data-step="2">
+                <div class="wizard-step-number">2</div>
+                <span class="wizard-step-label">Scale</span>
+            </div>
+            <div class="wizard-connector"></div>
+            <div class="wizard-step" data-step="3">
+                <div class="wizard-step-number">3</div>
+                <span class="wizard-step-label">Growth</span>
+            </div>
+            <div class="wizard-connector"></div>
+            <div class="wizard-step" data-step="4">
+                <div class="wizard-step-number">4</div>
+                <span class="wizard-step-label">Security</span>
+            </div>
+            <div class="wizard-connector"></div>
+            <div class="wizard-step" data-step="5">
+                <div class="wizard-step-number">5</div>
+                <span class="wizard-step-label">Results</span>
+            </div>
+        </div>
+
+        <!-- Step Content -->
+        <div id="wizardContent">
+            <!-- Step 1: Network Type -->
+            <div class="wizard-panel" data-panel="1">
+                <div class="card">
+                    <div class="card-title"><span class="icon">🏢</span> Select Network Type</div>
+                    <div class="grid-3">
+                        <div class="scenario-card" onclick="selectNetType('Home')" id="nettype-Home">
+                            <div class="scenario-icon">🏠</div>
+                            <div class="scenario-card-title">Home Network</div>
+                            <div class="scenario-card-desc">Residential use, smart devices, family.</div>
+                        </div>
+                        <div class="scenario-card" onclick="selectNetType('Office')" id="nettype-Office">
+                            <div class="scenario-icon">🏢</div>
+                            <div class="scenario-card-title">Office Network</div>
+                            <div class="scenario-card-desc">Business workstations, servers, printers.</div>
+                        </div>
+                        <div class="scenario-card" onclick="selectNetType('Data Center')" id="nettype-Data Center">
+                            <div class="scenario-icon">🖥️</div>
+                            <div class="scenario-card-title">Data Center</div>
+                            <div class="scenario-card-desc">Server racks, high availability, redundancy.</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary mt-3" onclick="wizardNext()" id="wizardNextBtn1" disabled>Next →</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Device Count -->
+            <div class="wizard-panel hidden" data-panel="2">
+                <div class="card">
+                    <div class="card-title"><span class="icon">💻</span> Number of Devices</div>
+                    <div class="form-group">
+                        <label class="form-label">How many devices will be on this network?</label>
+                        <input type="number" class="form-input" id="wizardDevices" placeholder="e.g. 50" min="1" max="100000">
+                    </div>
+                    <div class="flex gap-2 mt-2">
+                        <button class="btn btn-ghost" onclick="wizardPrev()">← Back</button>
+                        <button class="btn btn-primary" onclick="wizardNext()">Next →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Growth -->
+            <div class="wizard-panel hidden" data-panel="3">
+                <div class="card">
+                    <div class="card-title"><span class="icon">📈</span> Future Growth</div>
+                    <div class="grid-2">
+                        <div class="scenario-card" onclick="selectGrowth('none')" id="growth-none">
+                            <div class="scenario-icon">📌</div>
+                            <div class="scenario-card-title">No Growth</div>
+                            <div class="scenario-card-desc">Device count will stay the same.</div>
+                        </div>
+                        <div class="scenario-card" onclick="selectGrowth('moderate')" id="growth-moderate">
+                            <div class="scenario-icon">📈</div>
+                            <div class="scenario-card-title">Moderate Growth</div>
+                            <div class="scenario-card-desc">Expect ~50% more devices in 2 years.</div>
+                        </div>
+                        <div class="scenario-card" onclick="selectGrowth('high')" id="growth-high">
+                            <div class="scenario-icon">🚀</div>
+                            <div class="scenario-card-title">High Growth</div>
+                            <div class="scenario-card-desc">Expect 2x devices in 1-2 years.</div>
+                        </div>
+                        <div class="scenario-card" onclick="selectGrowth('aggressive')" id="growth-aggressive">
+                            <div class="scenario-icon">💥</div>
+                            <div class="scenario-card-title">Aggressive Growth</div>
+                            <div class="scenario-card-desc">Expect 3x devices rapidly.</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 mt-3">
+                        <button class="btn btn-ghost" onclick="wizardPrev()">← Back</button>
+                        <button class="btn btn-primary" onclick="wizardNext()" id="wizardNextBtn3" disabled>Next →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Security -->
+            <div class="wizard-panel hidden" data-panel="4">
+                <div class="card">
+                    <div class="card-title"><span class="icon">🔒</span> Security Level</div>
+                    <div class="grid-2">
+                        <div class="scenario-card" onclick="selectSecurity('basic')" id="sec-basic">
+                            <div class="scenario-icon">🔓</div>
+                            <div class="scenario-card-title">Basic</div>
+                            <div class="scenario-card-desc">Standard firewall, WPA2.</div>
+                        </div>
+                        <div class="scenario-card" onclick="selectSecurity('medium')" id="sec-medium">
+                            <div class="scenario-icon">🔐</div>
+                            <div class="scenario-card-title">Medium</div>
+                            <div class="scenario-card-desc">VLAN, 802.1X, DHCP snooping.</div>
+                        </div>
+                        <div class="scenario-card" onclick="selectSecurity('high')" id="sec-high">
+                            <div class="scenario-icon">🛡️</div>
+                            <div class="scenario-card-title">High</div>
+                            <div class="scenario-card-desc">IDS/IPS, port security, segmentation.</div>
+                        </div>
+                        <div class="scenario-card" onclick="selectSecurity('maximum')" id="sec-maximum">
+                            <div class="scenario-icon">🔏</div>
+                            <div class="scenario-card-title">Maximum</div>
+                            <div class="scenario-card-desc">Zero-trust, SIEM, honeypots.</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 mt-3">
+                        <button class="btn btn-ghost" onclick="wizardPrev()">← Back</button>
+                        <button class="btn btn-success" onclick="runGuidedDesign()" id="wizardNextBtn4" disabled>Generate Design →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 5: Results -->
+            <div class="wizard-panel hidden" data-panel="5">
+                <div id="designerResult"></div>
+                <button class="btn btn-ghost mt-2" onclick="resetWizard()">← Start Over</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== REAL SCENARIOS ======================== -->
+    <div class="section" id="section-scenarios">
+        <div class="page-header">
+            <h2>Real-World Network Scenarios</h2>
+            <p>Explore pre-built scenarios and learn how real networks are designed.</p>
+        </div>
+
+        <div class="grid-3" id="scenariosList"></div>
+        <div id="scenarioDetail" class="mt-2"></div>
+    </div>
+
+    <!-- ======================== SUBNET GRAPH ======================== -->
+    <div class="section" id="section-subnet-graph">
+        <div class="page-header">
+            <h2>Interactive Subnet Tree</h2>
+            <p>Visualize subnet hierarchy as an interactive D3.js tree graph.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">🌳</span> Configuration</div>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label class="form-label">Network IP</label>
+                    <input type="text" class="form-input" id="graphIP" placeholder="e.g. 192.168.0.0" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">CIDR</label>
+                    <input type="text" class="form-input" id="graphCIDR" placeholder="e.g. 24" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Depth</label>
+                    <select class="form-select" id="graphDepth">
+                        <option value="2">2 levels</option>
+                        <option value="3" selected>3 levels</option>
+                        <option value="4">4 levels</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-success btn-block" onclick="generateSubnetGraph()">
+                🌳 Generate Tree
+            </button>
+        </div>
+
+        <div class="card mt-2">
+            <div class="graph-container" id="subnetGraphContainer">
+                <div class="empty-state">
+                    <div class="empty-icon">🌳</div>
+                    <p>Configure a network and click "Generate Tree" to visualize subnet hierarchy.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== TOPOLOGY ======================== -->
+    <div class="section" id="section-topology">
+        <div class="page-header">
+            <h2>Network Topology Generator</h2>
+            <p>Dynamically generate network topology diagrams.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">🖧</span> Configuration</div>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label class="form-label">Number of Hosts</label>
+                    <input type="number" class="form-input" id="topoHosts" placeholder="e.g. 6" min="1" max="20" value="6">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Switches</label>
+                    <input type="number" class="form-input" id="topoSwitches" placeholder="e.g. 1" min="1" max="4" value="1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Routers</label>
+                    <input type="number" class="form-input" id="topoRouters" placeholder="e.g. 1" min="1" max="3" value="1">
+                </div>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="drawTopology()">
+                🖧 Generate Topology
+            </button>
+        </div>
+
+        <div class="card mt-2 text-center">
+            <canvas id="topologyCanvas" class="topology-canvas" width="900" height="500"></canvas>
+        </div>
+    </div>
+
+    <!-- ======================== PACKET ANIMATION ======================== -->
+    <div class="section" id="section-packet-anim">
+        <div class="page-header">
+            <h2>Packet Flow Animation</h2>
+            <p>Watch packets travel through the network.</p>
+        </div>
+
+        <div class="card">
+            <div class="packet-controls">
+                <button class="btn btn-success btn-sm" onclick="startPacketAnimation()">▶ Start</button>
+                <button class="btn btn-danger btn-sm" onclick="stopPacketAnimation()">⏹ Stop</button>
+                <button class="btn btn-ghost btn-sm" onclick="resetPacketAnimation()">↺ Reset</button>
+                <label class="form-label" style="margin:0;margin-left:auto">Speed:</label>
+                <select class="form-select" id="packetSpeed" style="width:120px">
+                    <option value="1">Slow</option>
+                    <option value="2" selected>Normal</option>
+                    <option value="4">Fast</option>
+                </select>
+            </div>
+            <canvas id="packetCanvas" class="topology-canvas" width="900" height="400"></canvas>
+        </div>
+    </div>
+
+    <!-- ======================== LEARNING CENTER ======================== -->
+    <div class="section" id="section-learning">
+        <div class="page-header">
+            <h2>Learning Center</h2>
+            <p>Master networking concepts from the ground up.</p>
+        </div>
+
+        <div id="learningCards"></div>
+    </div>
+
+    <!-- ======================== PRACTICE QUIZ ======================== -->
+    <div class="section" id="section-quiz">
+        <div class="page-header">
+            <h2>Practice Quiz</h2>
+            <p>Test your networking knowledge with randomized questions.</p>
+        </div>
+
+        <div class="quiz-score mb-2">
+            <div>
+                <div class="quiz-score-value" id="quizScoreDisplay">0/0</div>
+                <div class="text-xs text-muted">Score</div>
+            </div>
+            <div style="flex:1">
+                <div class="progress-bar">
+                    <div class="progress-fill green" id="quizProgressBar" style="width:0%"></div>
+                </div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="loadQuizQuestion()">New Question</button>
+            <button class="btn btn-ghost btn-sm" onclick="resetQuiz()">Reset</button>
+        </div>
+
+        <div id="quizArea">
+            <div class="card">
+                <div class="empty-state">
+                    <div class="empty-icon">🎯</div>
+                    <p>Click "New Question" to start practicing!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<!-- Scripts -->
+<script src="/static/js/utils.js"></script>
+<script src="/static/js/app.js"></script>
+<script src="/static/js/subnet.js"></script>
+<script src="/static/js/vlsm.js"></script>
+<script src="/static/js/simulator.js"></script>
+<script src="/static/js/planner.js"></script>
+<script src="/static/js/visualizer.js"></script>
+<script src="/static/js/learning.js"></script>
+
+</body>
+</html>
