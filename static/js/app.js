@@ -19,11 +19,10 @@ function navigateTo(section) {
     }
 
     // Update nav
-    document.querySelectorAll('.nav-item').forEach(n => {
+    document.querySelectorAll('[data-section]').forEach(n => {
         n.classList.remove('active');
     });
-    const navBtn = document.querySelector(`.nav-item[data-section="${section}"]`);
-    if (navBtn) navBtn.classList.add('active');
+    document.querySelectorAll(`[data-section="${section}"]`).forEach(n => n.classList.add('active'));
 
     currentSection = section;
 
@@ -122,3 +121,89 @@ document.addEventListener('DOMContentLoaded', () => {
     updateDashboardStats();
     updateDashboardHistory();
 });
+
+// --- Dynamic Content Download ---
+function handleDynamicDownload() {
+    if (currentSection === 'dashboard') {
+        showToast('Please go to other pages to download the content.', 'warning');
+        return;
+    }
+
+    const activeSection = document.getElementById('section-' + currentSection);
+    if (!activeSection) return;
+
+    // Create a temporary wrapper
+    const wrapper = document.createElement('div');
+    wrapper.style.position = 'absolute';
+    wrapper.style.top = '-9999px';
+    wrapper.style.width = '800px';
+    wrapper.style.padding = '20px';
+    wrapper.style.background = '#fff';
+    wrapper.style.color = '#333';
+
+    // 1. Add title identifying the tool
+    const header = document.createElement('h1');
+    header.textContent = 'NetVision Tool Export: ' + currentSection.replace('-', ' ').toUpperCase();
+    header.style.textAlign = 'center';
+    header.style.borderBottom = '1px solid #ccc';
+    wrapper.appendChild(header);
+
+    // 2. Clone current section
+    const currentClone = activeSection.cloneNode(true);
+    // Remove unwanted interactive elements from PDF
+    currentClone.querySelectorAll('button').forEach(btn => btn.remove());
+    wrapper.appendChild(currentClone);
+
+    // 3. Clone theory content and add page break
+    const theoryContent = document.getElementById('theory-pdf-content');
+    if (theoryContent) {
+        const theoryClone = theoryContent.cloneNode(true);
+        theoryClone.style.pageBreakBefore = 'always';
+        wrapper.appendChild(theoryClone);
+    }
+
+    document.body.appendChild(wrapper);
+
+    showToast('Preparing PDF download for ' + currentSection + '...', 'info');
+
+    const opt = {
+        margin:       [10, 10, 10, 10],
+        filename:     'NetVision_' + currentSection + '_Export.pdf',
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2, useCORS: true, windowWidth: 800 },
+        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    };
+
+    html2pdf().set(opt).from(wrapper).save().then(() => {
+        document.body.removeChild(wrapper);
+        showToast('PDF Downloaded successfully!', 'success');
+    });
+}
+
+function downloadTheoryPDF() {
+    const container = document.getElementById('theory-pdf-container');
+    if (!container) return;
+    
+    // Create a deep copy of the content to render without messing up layout
+    const content = document.getElementById('theory-pdf-content').cloneNode(true);
+    const wrapper = document.createElement('div');
+    wrapper.appendChild(content);
+    wrapper.style.position = 'absolute';
+    wrapper.style.top = '-9999px';
+    document.body.appendChild(wrapper);
+    
+    showToast('Generating Guide PDF... This may take a moment.', 'info');
+
+    const opt = {
+        margin:       [10, 10, 10, 10],
+        filename:     'NetVision_Networking_Theory_Guide.pdf',
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2, useCORS: true, windowWidth: 800 },
+        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    };
+
+    html2pdf().set(opt).from(wrapper).save().then(() => {
+        document.body.removeChild(wrapper);
+        showToast('PDF Downloaded successfully!', 'success');
+    });
+}

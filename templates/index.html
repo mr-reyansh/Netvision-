@@ -92,6 +92,16 @@
      ============================================================ -->
 <main class="main-content">
 
+    <!-- ======================== TOP NAVBAR ======================== -->
+    <header class="top-navbar">
+        <nav class="top-nav-links">
+            <button class="top-nav-btn" data-section="help" onclick="navigateTo('help')">Help</button>
+            <button class="top-nav-btn" data-section="learning" onclick="navigateTo('learning')">Learn</button>
+            <button class="top-nav-btn" data-section="developed-by" onclick="navigateTo('developed-by')">Developed by</button>
+            <button class="top-nav-btn" data-section="download" onclick="navigateTo('download')">Download</button>
+        </nav>
+    </header>
+
     <!-- ======================== DASHBOARD ======================== -->
     <div class="section active" id="section-dashboard">
         <div class="page-header">
@@ -582,7 +592,74 @@
             <p>Master networking concepts from the ground up.</p>
         </div>
 
+        <div class="card mb-3">
+            <div class="card-title"><span class="icon">📖</span> Networking Books & Theory</div>
+            <div class="grid-2">
+                <div class="result-item">
+                    <div class="label">Reference Book</div>
+                    <div class="value text-sm">Computer Networking: A Top-Down Approach, 6th Edition (James F. Kurose, Keith W. Ross)</div>
+                </div>
+                <div class="result-item">
+                    <div class="label">Text Book</div>
+                    <div class="value text-sm">Data Communication and Networking, 5th Edition (Behrouz A. Forouzan)</div>
+                </div>
+                <div class="result-item">
+                    <div class="label">Reference Book</div>
+                    <div class="value text-sm">Data and Computer Communication, 10th Edition (William Stallings)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-title"><span class="icon">📺</span> Helpful YouTube Links</div>
+            <ul style="list-style-type:none; padding-left:0; line-height:2;">
+                <li><a href="https://www.youtube.com/watch?v=qiQR5rTSshw" target="_blank" style="color:var(--accent-cyan); text-decoration:none;">🔗 OSI Model Explained</a></li>
+                <li><a href="https://www.youtube.com/watch?v=s_Ntt6eTN94" target="_blank" style="color:var(--accent-cyan); text-decoration:none;">🔗 Subnetting Mastery</a></li>
+                <li><a href="https://www.youtube.com/watch?v=vcPTika8UQk" target="_blank" style="color:var(--accent-cyan); text-decoration:none;">🔗 IPv4 Addressing</a></li>
+                <li><a href="https://www.youtube.com/watch?v=BWZ-MZIQsjc" target="_blank" style="color:var(--accent-cyan); text-decoration:none;">🔗 Subnet Mask Tutorial</a></li>
+            </ul>
+        </div>
+
+        <div class="page-header mt-3">
+            <h3>Interactive Theory topics</h3>
+        </div>
         <div id="learningCards"></div>
+    </div>
+
+    <!-- ======================== DEVELOPED BY ======================== -->
+    <div class="section" id="section-developed-by">
+        <div class="page-header">
+            <h2>Developed By</h2>
+            <p>Meet the team behind NetVision.</p>
+        </div>
+
+        <div class="card text-center mb-3">
+            <div class="card-title justify-center"><span class="icon">🎓</span> Guided By</div>
+            <div class="developer-profile">
+                <img src="/static/images/swaminath.jpg" alt="Professor Swaminathan" class="avatar-circle" style="object-fit: cover;" onerror="this.outerHTML='<div class=\\\'avatar-circle\\\'>PS</div>'">
+                <h3 class="mt-1">Professor Swaminathan</h3>
+                <p class="text-sm text-muted">Project Guide</p>
+            </div>
+        </div>
+
+        <h3 style="margin-bottom: 20px; color: var(--text-heading); text-align: center;">Team Members</h3>
+        <div class="grid-3">
+            <div class="card text-center">
+                <img src="/static/images/ankit.jpg" alt="Ankit Kumar" class="avatar-circle" style="object-fit: cover;" onerror="this.outerHTML='<div class=\\\'avatar-circle\\\'>AK</div>'">
+                <h3 class="mt-1">Ankit Kumar</h3>
+                <p class="text-sm text-muted">24BYB1140</p>
+            </div>
+            <div class="card text-center">
+                <img src="/static/images/reyansh.jpg" alt="Reyansh Kumar" class="avatar-circle" style="object-fit: cover;" onerror="this.outerHTML='<div class=\\\'avatar-circle\\\'>RK</div>'">
+                <h3 class="mt-1">Reyansh Kumar</h3>
+                <p class="text-sm text-muted">24BYB1146</p>
+            </div>
+            <div class="card text-center">
+                <img src="/static/images/arpit.jpg" alt="Arpit Shah" class="avatar-circle" style="object-fit: cover;" onerror="this.outerHTML='<div class=\\\'avatar-circle\\\'>AS</div>'">
+                <h3 class="mt-1">Arpit Shah</h3>
+                <p class="text-sm text-muted">24BYB1149</p>
+            </div>
+        </div>
     </div>
 
     <!-- ======================== PRACTICE QUIZ ======================== -->
@@ -612,6 +689,195 @@
                     <div class="empty-icon">🎯</div>
                     <p>Click "New Question" to start practicing!</p>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== HELP ======================== -->
+    <div class="section" id="section-help">
+        <div class="page-header">
+            <h2>Help & Support</h2>
+            <p>Discover what NetVision offers and how to master our tools.</p>
+        </div>
+        
+        <div class="card mb-3">
+            <div class="card-title"><span class="icon">🚀</span> What We Have Made</div>
+            <p style="line-height: 1.6; color: var(--text-muted);">
+                NetVision is an <strong>Intelligent IPv4 Network Planning, Visualization & Simulation System</strong>. 
+                It is designed to bridge the gap between theoretical knowledge and practical network configuration. 
+                Whether you are a student preparing for exams or an enthusiast trying to understand routing and subnetting, 
+                NetVision acts as a robust network studio right in your browser.
+            </p>
+        </div>
+
+        <div class="grid-2 mb-3">
+            <div class="card">
+                <div class="card-title"><span class="icon">✨</span> Key Features</div>
+                <ul style="line-height: 1.8; color: var(--text-muted); padding-left: 20px;">
+                    <li><strong>Smart Calculations & Design:</strong> Fully featured Subnet, VLSM calculators, and a Guided Designer Wizard.</li>
+                    <li><strong>Interactive Visualizations:</strong> D3.js-powered Subnet Trees, topology canvas, and packet flow animations.</li>
+                    <li><strong>Simulation & Planning:</strong> Predict network requirements, simulate packet travels, and check valid IP ranges.</li>
+                    <li><strong>Learning & Quizzes:</strong> Instant theory cards and randomized practice tests to challenge your skills.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="icon">📚</span> What You Will Learn</div>
+                <ul style="line-height: 1.8; color: var(--text-muted); padding-left: 20px;">
+                    <li>Comprehensive understanding of the <strong>OSI Model</strong> and TCP/IP stack.</li>
+                    <li>How <strong>IPv4 Addressing</strong> and CIDR notation work under the hood.</li>
+                    <li>Solving complex <strong>Variable Length Subnet Masking (VLSM)</strong> scenarios.</li>
+                    <li>How packets traverse topologies and basic routing/switching concepts.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">🛠️</span> How to Use the Website</div>
+            <div style="line-height: 1.8; color: var(--text-muted);">
+                <p><strong>1. Subnet Calculator:</strong> Enter an IP and a CIDR value to instantly see network bounds, usable hosts, and binary breakdowns.</p>
+                <p><strong>2. VLSM Calculator:</strong> Enter a major network block, then list the sizes of the departments you need. It calculates the most efficient subnets.</p>
+                <p><strong>3. Guided Designer:</strong> Not sure where to start? Use our step-by-step wizard to plan a network based on scale, growth, and security.</p>
+                <p><strong>4. Play and Export:</strong> Observe packet animations, generate trees, and use the <em>Download</em> section to export materials for offline learning!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== DOWNLOAD & RESOURCES ======================== -->
+    <div class="section" id="section-download">
+        <div class="page-header">
+            <h2>Download Center & Guides</h2>
+            <p>Access our comprehensive repository of networking theory, detailed IP guides, and tool exports.</p>
+        </div>
+
+        <!-- Lengthy Theory Guides Section -->
+        <h3 style="margin-top: 30px; margin-bottom: 20px; color: var(--text-heading);"><span class="icon">📚</span> Official Study Guides & Theory</h3>
+        <div class="grid-2">
+            <div class="card" style="border-left: 4px solid var(--accent-cyan);">
+                <div class="card-title">📖 Complete Networking Exam Guide</div>
+                <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 20px;">
+                    This is our main, highly-detailed PDF covering all the core fundamentals. It includes intensive theory on the OSI Model, TCP/IP stack layers, IPv4 Addressing, and practical Subnetting math. Features real-world examples and advanced VLSM scenarios explicitly tailored for exam revision.
+                </p>
+                <button class="btn btn-primary btn-block" onclick="downloadTheoryPDF()">📥 Download Full Exam Guide (PDF)</button>
+            </div>
+
+            <div class="card" style="border-left: 4px solid var(--accent-orange);">
+                <div class="card-title">📗 Quick Reference: CIDR & Mask</div>
+                <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 20px;">
+                    A quick reference checklist for CIDR notations, Subnet Masks, and total available hosts. Essential for quick subnet mask lookups during practical networking configurations, laboratory experiments, and basic tests.
+                </p>
+                <button class="btn btn-ghost btn-block" onclick="showToast('Refer to the learning center or the main exam guide for all CIDR tables!', 'info')">Preview Quick Reference</button>
+            </div>
+        </div>
+
+        <div class="grid-2 mt-3">
+            <div class="card" style="border-left: 4px solid var(--accent-pink);">
+                <div class="card-title">📘 Topology Design Handbook</div>
+                <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 20px;">
+                    Understand how to lay out switches, routers, and host devices effectively. This guide walks you through the differences between Star, Mesh, and Bus topologies in modern network architecture.
+                </p>
+                <button class="btn btn-ghost btn-block" onclick="showToast('Coming Soon! For now, utilize the Topology Visualizer tool.', 'info')">Preview Topology Guide</button>
+            </div>
+
+            <div class="card" style="border-left: 4px solid var(--accent-green);">
+                <div class="card-title">📕 Routing Protocols Overview</div>
+                <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 20px;">
+                    Learn the foundational differences between Static and Dynamic Routing. Deepen your understanding of interior gateway protocols like OSPF and EIGRP versus exterior gateway protocols like BGP.
+                </p>
+                <button class="btn btn-ghost btn-block" onclick="showToast('Protocol guide is included completely inside the Full Exam Guide PDF!', 'success')">Get Protocol Guide</button>
+            </div>
+        </div>
+
+        <!-- Dynamic Tool Export Section -->
+        <h3 style="margin-top: 40px; margin-bottom: 20px; color: var(--text-heading);"><span class="icon">📊</span> Export Work & Reports</h3>
+        <div class="card" style="background: rgba(255, 255, 255, 0.02);">
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 300px;">
+                    <h4>Download Tool Results</h4>
+                    <p style="color: var(--text-muted); line-height: 1.8; margin-top: 10px;">
+                        Need to save your Subnet Calculations or VLSM results for a project report? We've got you covered. <strong>Go to any tool page</strong> (such as the Subnet Calculator or Network Planner) and use the dynamic exporter there to generate a custom PDF of your current work.
+                    </p>
+                </div>
+                <div style="display: flex; flex-direction: column; justify-content: center;">
+                    <ul style="color: var(--text-muted); line-height: 2;">
+                        <li>✅ Export Subnet Binary Visualizations</li>
+                        <li>✅ Export Detailed VLSM Allocations</li>
+                        <li>✅ Plan and Generate Network Topology Overviews</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="margin-top: 20px;">
+                <button class="btn btn-success" onclick="navigateTo('dashboard')">Go to Main Tools →</button>
+            </div>
+        </div>
+
+        <!-- Hidden PDF Container (Converted to PDF on Export) -->
+        <div id="theory-pdf-container" style="display:none; position: absolute; top: -9999px; left: -9999px;">
+            <div id="theory-pdf-content" style="width: 800px; padding: 40px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #333; background: #fff;">
+                <h1 style="color: #2c3e50; text-align: center; border-bottom: 2px solid #3498db; padding-bottom: 10px;">NetVision: Complete Networking Exam Guide</h1>
+                
+                <h2 style="color: #2980b9; margin-top: 30px;">1. The OSI & TCP/IP Models</h2>
+                <p style="text-align: justify; line-height: 1.6;">
+                    The <strong>Open Systems Interconnection (OSI) model</strong> conceptually divides network architecture into 7 distinct layers: Physical, Data Link, Network, Transport, Session, Presentation, and Application. It serves as a universal blueprint for understanding data transmission. By contrast, the <strong>TCP/IP model</strong> simplifies this into 4 layers (Network Access, Internet, Transport, and Application) and represents the practical implementation of the modern Internet.
+                </p>
+                <p style="text-align: justify; line-height: 1.6;">
+                    <em>Exam Tip:</em> Remember that IP (Internet Protocol) operates at the OSI Network layer (Layer 3), handling packet routing, while TCP and UDP operate at the Transport layer (Layer 4), handling reliability and port assignments. Switches operate at Layer 2 (MAC addresses), whereas Routers operate at Layer 3 (IP addresses).
+                </p>
+
+                <h2 style="color: #2980b9; margin-top: 30px;">2. IPv4 Addressing & CIDR Basics</h2>
+                <p style="text-align: justify; line-height: 1.6;">
+                    An IPv4 address is a 32-bit numerical label written in dotted-decimal format (e.g., <code>192.168.1.10</code>). It is divided into two parts: the <strong>Network ID</strong> and the <strong>Host ID</strong>. The division is determined by the Subnet Mask.
+                </p>
+                <p style="text-align: justify; line-height: 1.6;">
+                    <strong>CIDR (Classless Inter-Domain Routing):</strong> A modern method denoted by a slash and number (e.g., <code>/24</code>), indicating how many bits of the 32-bit address are fixed for the network. For example, a <code>/24</code> subnet mask translates to <code>255.255.255.0</code>. The remaining 8 bits are used for hosts, allowing 2<sup>8</sup> - 2 = 254 usable hosts.
+                </p>
+
+                <h2 style="color: #2980b9; margin-top: 30px;">3. Subnetting & Practical Examples</h2>
+                <p style="text-align: justify; line-height: 1.6;">
+                    Subnetting allows a large network block to be split into smaller, more manageable parts. This improves performance (by reducing broadcast domains) and enhances security.
+                </p>
+                <div style="background: #ecf0f1; padding: 15px; border-left: 4px solid #e74c3c; margin: 15px 0;">
+                    <strong>Example: Subnet 192.168.10.0/24 into 4 equal networks</strong><br><br>
+                    1. We need 4 networks: 2<sup>2</sup> = 4. We will borrow 2 bits.<br>
+                    2. New CIDR is /24 + 2 = <strong>/26</strong>.<br>
+                    3. The new Subnet Mask is 255.255.255.192.<br>
+                    4. Host bits remaining: 6. Usable hosts per subnet: 2<sup>6</sup> - 2 = 62.<br>
+                    <strong>Subnets:</strong><br>
+                    - Net 1: 192.168.10.0 to 192.168.10.63 (Usable: .1 - .62)<br>
+                    - Net 2: 192.168.10.64 to 192.168.10.127 (Usable: .65 - .126)<br>
+                    - Net 3: 192.168.10.128 to 192.168.10.191 (Usable: .129 - .190)<br>
+                    - Net 4: 192.168.10.192 to 192.168.10.255 (Usable: .193 - .254)
+                </div>
+
+                <div style="page-break-before: always; height: 1px;"></div>
+
+                <h2 style="color: #2980b9; margin-top: 30px;">4. VLSM (Variable Length Subnet Masking)</h2>
+                <p style="text-align: justify; line-height: 1.6;">
+                    VLSM optimizes IP address space by allowing subnets of different sizes to exist within the same overarching network. Unlike traditional subnetting where all subnets are equal, VLSM allocates larger blocks to departments with many hosts and smaller blocks to point-to-point links.
+                </p>
+                <div style="background: #ecf0f1; padding: 15px; border-left: 4px solid #27ae60; margin: 15px 0;">
+                    <strong>Exam Exercise: VLSM Allocation</strong><br><br>
+                    You are given <strong>172.16.0.0/22</strong> (1,022 usable hosts) to allocate for:<br>
+                    - HQ: 400 hosts<br>
+                    - Sales: 120 hosts<br>
+                    - WAN Link: 2 hosts<br><br>
+                    <strong>Solution Steps:</strong><br>
+                    <em>Always sort requirements from largest to smallest.</em><br>
+                    <strong>1. HQ (400 hosts):</strong> Needs 2<sup>9</sup> (512) block. Mask: /23. Allocation: 172.16.0.0/23 (Range ends at 172.16.1.255).<br>
+                    <strong>2. Sales (120 hosts):</strong> Needs 2<sup>7</sup> (128) block. Mask: /25. Allocation starts at next available, 172.16.2.0/25 (Range ends at 172.16.2.127).<br>
+                    <strong>3. WAN Link (2 hosts):</strong> Needs 2<sup>2</sup> (4) block. Mask: /30. Allocation starts at 172.16.2.128/30 (Usable: .129, .130).<br>
+                </div>
+
+                <h2 style="color: #2980b9; margin-top: 30px;">5. Advanced Routing & Protocols Recap</h2>
+                <ul style="line-height: 1.8;">
+                    <li><strong>Static vs Dynamic Routing:</strong> Static routes are manually configured, ideal for small networks. Dynamic routing (OSPF, BGP, EIGRP) automatically adapts to changes.</li>
+                    <li><strong>ARP (Address Resolution Protocol):</strong> Maps an IP address to a MAC address so packets can traverse Layer 2.</li>
+                    <li><strong>DHCP (Dynamic Host Configuration Protocol):</strong> Uses DORA (Discover, Offer, Request, Acknowledge) to dynamically assign IP info.</li>
+                    <li><strong>NAT (Network Address Translation):</strong> Translates private IP addresses to public facing IP addresses to conserve IPv4 space.</li>
+                </ul>
+
+                <p style="text-align: center; margin-top: 50px; color: #7f8c8d; font-size: 0.9em; border-top: 1px solid #bdc3c7; padding-top: 20px;">
+                    End of Study Material • Generated by NetVision • Intended for Educational Use Only.
+                </p>
             </div>
         </div>
     </div>
